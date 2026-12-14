@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `6f57379` (branch `main`, default-on raw-peak fallback and P3P cache), which includes `p3c-roommap`, the Monado
+> `d348d48` (branch `main`, manual room-map controls and stable head-ring reads), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -39,8 +39,10 @@ experimental options to their individual defaults and saves the resulting global
 environment values. Release 124 adds Monado 0019 and Envision 0009: raw-peak
 fallback at threshold 75 and exact P3P result caching are enabled by default,
 with explicit `0` fallbacks and matching Lab/reset defaults. Unset and
-explicit-on P3P replay produce byte-identical accepted output. The pinned
-p3cExtended revision supplies all patches and the tracking-result documentation.
+explicit-on P3P replay produce byte-identical accepted output. Release 125 adds
+Envision 0010 with background Set center and manual Relocalize buttons, and
+retries transient head-ring writer states in p3c-roommap. The pinned p3cExtended
+revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
 `makepkg` only fetches advertised refs, so every pin must remain reachable from
