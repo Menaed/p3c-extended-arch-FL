@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `4d80e38` (branch `main`, duplicate head-timestamp handling in setup capture), which includes `p3c-roommap`, the Monado
+> `008770f` (branch `main`, explicit play-area dimensions in Envision), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -43,8 +43,10 @@ explicit-on P3P replay produce byte-identical accepted output. Release 125 adds
 Envision 0010 with background Set center and manual Relocalize buttons, and
 retries transient head-ring writer states in p3c-roommap. Release 126 allows
 duplicate client timestamps during the setup standing window while continuing
-to reject backwards time. The pinned p3cExtended revision supplies all patches
-and the tracking-result documentation.
+to reject backwards time. Release 127 adds Envision 0011: optional width/depth
+controls provide an explicit safe-area fallback when automatic inference fails.
+The pinned p3cExtended revision supplies all patches and the tracking-result
+documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
 `makepkg` only fetches advertised refs, so every pin must remain reachable from
