@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `6278136` (branch `main`, six-keyframe room-map boundary coverage), which includes `p3c-roommap`, the Monado
+> `aac9b2a` (branch `main`, six-keyframe room-map boundary coverage and optical-flow IMU isolation), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -49,8 +49,10 @@ Release 128 requires local support from 12 keyframes in each 7.5 cm voxel before
 stereo endpoints count as persistent obstacles, filtering scattered triangulation
 noise while preserving isolated-obstacle checks. Release 129 separates
 initial-centre support (12 keyframes) from four-side boundary coverage (six per
-side), so valid walls are not rejected by the stricter centre filter. The pinned
-p3cExtended revision supplies all patches and the tracking-result documentation.
+side), so valid walls are not rejected by the stricter centre filter. Release 130
+applies Basalt 0001, isolating optical-flow IMU calibration and interpolation from
+VIO's shared samples to prevent time-order aborts and duplicate bias correction.
+The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
 `makepkg` only fetches advertised refs, so every pin must remain reachable from
