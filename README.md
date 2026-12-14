@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `bed3b0a` (branch `main`, controller status-stream recovery), which includes `p3c-roommap`, the Monado
+> `a049664` (branch `main`, one-click Envision Lab reset), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -34,8 +34,10 @@ search and 189 seven-scene candidate replays, which found no dynamically safe
 improvement and retained the 0014 coast defaults. Release 122 adds Monado 0018:
 transient HID read errors now retry instead of ending the status threads, and
 controller input continues to publish when IMU clock conversion is unavailable.
-The pinned p3cExtended revision supplies all patches and the tracking-result
-documentation.
+Release 123 adds Envision 0008: a one-click Lab header reset restores all 20
+experimental options to their individual defaults and saves the resulting global
+environment values. The pinned p3cExtended revision supplies all patches and the
+tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
 `makepkg` only fetches advertised refs, so every pin must remain reachable from
