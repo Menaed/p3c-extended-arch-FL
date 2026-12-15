@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `fbf6874` (branch `main`, Monado 0022 IMU orientation fallback and p3c-capture-ab isolation fix), which includes `p3c-roommap`, the Monado
+> `3fa38ad` (branch `main`, Monado 0023 uncertain-prior flip guard on top of 0022), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -72,6 +72,12 @@ confirmed jumps beyond the 90 degree no-prior ceiling. Chain recovery tests pass
 8 cases / 81 assertions, shared CTest `constellation|clock|inertial` passes 8/8,
 and production-chain replay A/B is byte-identical except for small removed
 suspect-tick episodes on `session-20261208-132734` and the 2026-12-15 capture.
+Release 134 pins Monado 0023: timeout-inflated priors (rotation sigma above
+`CONSTELLATION_JUMP_IMU_MAX_SIGMA_DEG`) keep the orientation fallback armed as
+a 90 degree flip guard instead of disabling the gyro veto, blocking the
+108-173 degree confirmed flips seen in the 2026-12-15 13:53 log. Chain recovery
+tests pass 9 cases / 87 assertions, shared CTest `constellation|clock|inertial`
+passes 8/8, and all 14 deterministic replay outputs stay byte-identical to 0022.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
