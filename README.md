@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `3fa38ad` (branch `main`, Monado 0023 uncertain-prior flip guard on top of 0022), which includes `p3c-roommap`, the Monado
+> `5709d55` (branch `main`, Monado 0024 untrusted-prior flip guard on top of 0023), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -78,6 +78,15 @@ a 90 degree flip guard instead of disabling the gyro veto, blocking the
 108-173 degree confirmed flips seen in the 2026-12-15 13:53 log. Chain recovery
 tests pass 9 cases / 87 assertions, shared CTest `constellation|clock|inertial`
 passes 8/8, and all 14 deterministic replay outputs stay byte-identical to 0022.
+Release 135 pins Monado 0024: untrusted-but-confident fused priors (for example
+after a prior-lost fusion reset or rejection-streak stand-down) now also keep
+the orientation fallback armed as the 90 degree flip guard instead of skipping
+both gyro vetoes and the no-prior ceiling. This blocks the 178 degree confirmed
+flip in the 2026-12-15 15:38 log that preceded a 45.6 s left-controller lockout.
+Chain recovery tests pass 9 cases / 93 assertions. Existing recordings already
+exercise this path: 12 of 14 deterministic replay outputs change by rejecting
+fallback-disagreeing accepted flips, with per-scene coverage/gap tradeoffs
+documented in the tracking results; real-headset A/B remains pending.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
