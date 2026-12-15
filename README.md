@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `aac9b2a` (branch `main`, six-keyframe room-map boundary coverage and optical-flow IMU isolation), which includes `p3c-roommap`, the Monado
+> `071af6b` (branch `main`, room-map boundary coverage, audit fixes and calibrated SLAM dead-reckoning prediction), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -52,6 +52,12 @@ initial-centre support (12 keyframes) from four-side boundary coverage (six per
 side), so valid walls are not rejected by the stricter centre filter. Release 130
 applies Basalt 0001, isolating optical-flow IMU calibration and interpolation from
 VIO's shared samples to prevent time-order aborts and duplicate bias correction.
+Release 131 pins the 2026-12-15 audit fixes (including Monado 0020 rescue
+thread-safety and reset handoff) and adds Monado 0021: SLAM dead-reckoning
+prediction applies the driver IMU calibration while the SLAM backend keeps raw
+samples, and the Pimax Basalt JSON bias sign is corrected to prevent 25 Hz
+head-pose sawtooth jitter. The shared Pimax Rust suite passes 47/47 and CTest
+`constellation|clock|inertial` passes 8/8 on the shared tree.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
