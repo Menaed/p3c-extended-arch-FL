@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `071af6b` (branch `main`, room-map boundary coverage, audit fixes and calibrated SLAM dead-reckoning prediction), which includes `p3c-roommap`, the Monado
+> `d54c81c` (branch `main`, upstream eye-tracking/`--no-basalt` sync with the local Monado patches migrated to `dc10f8f5b`), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -58,6 +58,12 @@ prediction applies the driver IMU calibration while the SLAM backend keeps raw
 samples, and the Pimax Basalt JSON bias sign is corrected to prevent 25 Hz
 head-pose sawtooth jitter. The shared Pimax Rust suite passes 47/47 and CTest
 `constellation|clock|inertial` passes 8/8 on the shared tree.
+Release 132 syncs upstream p3cExtended's eye-tracking work (two-wave
+wandering-dot calibration, `PIMAX_EYE_SOURCE`, and XR5 status notes), adds the
+installer's `--no-basalt` path, and moves the Monado pin to `dc10f8f5b` with
+the local Monado 0001-0021 series migrated. The migrated target build passes, CTest
+`constellation|clock|inertial` passes 8/8, and the full-chain Pimax Rust suite
+passes 59/59.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
