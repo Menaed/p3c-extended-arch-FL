@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `d54c81c` (branch `main`, upstream eye-tracking/`--no-basalt` sync with the local Monado patches migrated to `dc10f8f5b`), which includes `p3c-roommap`, the Monado
+> `fbf6874` (branch `main`, Monado 0022 IMU orientation fallback and p3c-capture-ab isolation fix), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -64,6 +64,14 @@ installer's `--no-basalt` path, and moves the Monado pin to `dc10f8f5b` with
 the local Monado 0001-0021 series migrated. The migrated target build passes, CTest
 `constellation|clock|inertial` passes 8/8, and the full-chain Pimax Rust suite
 passes 59/59.
+Release 133 pins the new `p3c-capture-ab` isolated Monado config fix and Monado
+0022: SensorFusion keeps an orientation-only IMU attitude across fusion resets
+and, after a prior-less gap of at least `CONSTELLATION_PRIOR_LOST_TIMEOUT_MS`,
+uses it to reject wrong re-acquisition candidates and allow gyro-corroborated
+confirmed jumps beyond the 90 degree no-prior ceiling. Chain recovery tests pass
+8 cases / 81 assertions, shared CTest `constellation|clock|inertial` passes 8/8,
+and production-chain replay A/B is byte-identical except for small removed
+suspect-tick episodes on `session-20261208-132734` and the 2026-12-15 capture.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
