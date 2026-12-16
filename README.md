@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `2cd0626` (branch `main`, consolidated Monado 0001–0026: former 0023+0024 merged into 0023 and former 0025–0027 renumbered 0024–0026), which includes `p3c-roommap`, the Monado
+> `0fc8119` (branch `main`, upstream v0.3.2 sync: XR5 eye tracking/controller buttons, Monado `9696615`, Envision `2f01504`), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -111,12 +111,12 @@ accepted optical anchor is older than `CONSTELLATION_ORIENTATION_FALLBACK_MAX_AG
 Chain recovery tests pass 14 cases / 114 assertions; all 14 deterministic replay
 outputs stay byte-identical to 0026 at the adopted 15 s default. Real-headset A/B
 remains pending.
-Release 139 pins the consolidated Monado patch series: former 0023 (timeout-inflated prior guard) and 0024 (untrusted confident prior guard) are merged into 0023 with the redundant always-true inner condition removed, and former 0025–0027 are renumbered 0024–0026. The resulting applied source tree is byte-identical to release 138; chain recovery tests pass 9 cases / 93 assertions at the merged 0023 and 14 cases / 114 assertions at final 0026.
+Release 140 syncs upstream p3cExtended v0.3.2: XR5 120 Hz 2D pupil tracking and 12-term quadratic eye calibration, controller Pi/Menu button remapping with mute_mic and single-eye PNG screenshots, quad-view gating, optical-engine query retry, and new Monado/Envision pins. Local Monado 0001–0026 now applies to Monado `9696615` and local Envision 0001–0011 applies to Envision `2f01504`; conflicts kept the local head-ring/frame-tap and room-map controls while integrating upstream button/optical-flow UI. Envision `cargo test --offline` passes 42/42 and the Monado driver `cargo check` passes; no full package build was performed.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
 `makepkg` only fetches advertised refs, so every pin must remain reachable from
-its remote. Envision uses upstream base `11a288c` from DByte308; `prepare()`
+its remote. Envision uses upstream base `2f01504` from DByte308; `prepare()`
 applies the complete downstream series from the pinned p3cExtended checkout.
 No additional Envision fork, machine-specific source path or pre-existing
 mirror is needed.
