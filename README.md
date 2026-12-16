@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `10ea095` (branch `main`, Monado 0027 anchored orientation-fallback expiry on top of 0026), which includes `p3c-roommap`, the Monado
+> `2cd0626` (branch `main`, consolidated Monado 0001–0026: former 0023+0024 merged into 0023 and former 0025–0027 renumbered 0024–0026), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -111,6 +111,7 @@ accepted optical anchor is older than `CONSTELLATION_ORIENTATION_FALLBACK_MAX_AG
 Chain recovery tests pass 14 cases / 114 assertions; all 14 deterministic replay
 outputs stay byte-identical to 0026 at the adopted 15 s default. Real-headset A/B
 remains pending.
+Release 139 pins the consolidated Monado patch series: former 0023 (timeout-inflated prior guard) and 0024 (untrusted confident prior guard) are merged into 0023 with the redundant always-true inner condition removed, and former 0025–0027 are renumbered 0024–0026. The resulting applied source tree is byte-identical to release 138; chain recovery tests pass 9 cases / 93 assertions at the merged 0023 and 14 cases / 114 assertions at final 0026.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
