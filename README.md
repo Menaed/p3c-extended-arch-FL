@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `4d4c43b` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
+> `0fe1b15` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -116,6 +116,7 @@ Release 141 fixes the Envision conflict resolution: upstream's `Floor & room cen
 Release 143 keeps upstream's new Monado head-ring and frame-tap parity implementation and adapts the local IR frame tap reader to the even slot-seq +2 protocol; the local Manual room controls row also retains Set center/Relocalize while upstream's Floor & room center Capture remains untouched. Driver cargo check passes and both Envision cargo test (42/42) and IR capture self-test (4/4) pass.
 Release 144 repins p3cExtended to the cleaned upstream-sync merge commit `2cebd67`: the sync and follow-up patch adaptations (releases 140–143) are consolidated into one merge commit with the same final source tree and patches, and the old history is preserved in the `backup/pre-history-cleanup-20261217` branch. No patch content changed; no package rebuild was performed for this history cleanup.
 Release 145 repins p3cExtended to `4d4c43b`, which rewrites `main` as three linear commits on top of upstream v0.3.2 (no merge commit): the old local history and sync are squashed into `14a229b`, and Envision 0010–0011 now adapt the upstream Floor & room center Capture (configured `PIMAX_ROOMMAP_BIN/_MAP/_CALIB` paths, local Relocalize, optional `--width`/`--depth`) instead of keeping a duplicate Set center. Old history and the pre-squash snapshot remain in `backup/pre-history-squash-20261217`. Clean Envision `0001–0011` apply, `cargo test --offline` 42/42, `msgfmt --check` and adapted-tree `git diff --check` pass; no package rebuild was performed.
+Release 146 repins p3cExtended to `0fe1b15`, which records the redundant-branch cleanup in `记录.md`: 17 stale local branches (15 `feat/*` and the 2 `backup/pre-history-*` backups), 10 old `.tower` worktrees and 5 old `origin` branches were deleted, leaving only `main`. No code, patch or test changed; no package rebuild was performed.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
