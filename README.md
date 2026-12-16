@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `0fc8119` (branch `main`, upstream v0.3.2 sync: XR5 eye tracking/controller buttons, Monado `9696615`, Envision `2f01504`), which includes `p3c-roommap`, the Monado
+> `439a3e4` (branch `main`, upstream v0.3.2 sync with upstream Envision Floor & room center row retained), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -112,6 +112,7 @@ Chain recovery tests pass 14 cases / 114 assertions; all 14 deterministic replay
 outputs stay byte-identical to 0026 at the adopted 15 s default. Real-headset A/B
 remains pending.
 Release 140 syncs upstream p3cExtended v0.3.2: XR5 120 Hz 2D pupil tracking and 12-term quadratic eye calibration, controller Pi/Menu button remapping with mute_mic and single-eye PNG screenshots, quad-view gating, optical-engine query retry, and new Monado/Envision pins. Local Monado 0001–0026 now applies to Monado `9696615` and local Envision 0001–0011 applies to Envision `2f01504`; conflicts kept the local head-ring/frame-tap and room-map controls while integrating upstream button/optical-flow UI. Envision `cargo test --offline` passes 42/42 and the Monado driver `cargo check` passes; no full package build was performed.
+Release 141 fixes the Envision conflict resolution: upstream's `Floor & room center` setup row, saved summary/status and handlers are retained; its Capture action uses the local configured room-map command path and explicit width/depth settings, while the local manual relocalization row remains without a duplicate Set center button. Envision `cargo test --offline` passes 42/42.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
