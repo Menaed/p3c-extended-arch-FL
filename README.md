@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `cffa478` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
+> `2ff25f0` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -121,6 +121,7 @@ Release 147 repins p3cExtended to `4af1424`, which adds Envision `0012` to trans
 Release 148 repins p3cExtended to `262b9d0`, which adds Monado `0027` controller visible-jump guards: continuously tracked orientation-verified translations beyond 90 cm from a plausible prior require independent-exposure confirmation (re-acquisition and already-flown priors stay immediate), and the One-Euro output filter holds raw steps over 20 cm or 1 rad until the same pose persists for 20 ms. Chain recovery passes 15 cases / 120 assertions, Rust pose-filter tests pass 5/5 with test-only FFI stubs, and 9 of 14 deterministic replays remain byte-identical to `0026`. No package rebuild was performed.
 Release 149 repins p3cExtended to `492bb66`, which records real-headset validation of Monado `0021`: package 148 returned 919/919 valid head poses with the corrected Basalt bias signs, and same-data replay over 251 stationary visual intervals reduced median orientation/position corrections by 75.75%/37.49%. The version attribution distinguishes the old `2026.12.17-1` jitter session from the subsequently installed fixed package. CTest `constellation|clock|inertial` passes 8/8; no package rebuild was performed.
 Release 150 repins p3cExtended to `cffa478`, which adds Envision `0013` to remove the Environment page's Lab menu and reset controls while preserving driver features, saved experimental environment values, managed-key auditing and room-map GTK coverage. Clean Envision `0001–0013` apply, `cargo test --offline` 35/35 and `msgfmt --check` pass. No package rebuild was performed.
+Release 151 repins p3cExtended to `2ff25f0`, adding Monado `0028` and Envision `0014`: a default-on Experimental tracking optimizations switch below Controller tracker now controls independent default-on experiments, while options already managed by Pimax Extended remain exclusively under that tracker profile and default-off experiments keep independent environment controls. Full-chain recovery passes 16 cases / 125 assertions by default and 5/5 assertions for the disabled/profile-separation path; Envision passes 35/35 and the Rust driver cargo check passes. No package rebuild was performed.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
