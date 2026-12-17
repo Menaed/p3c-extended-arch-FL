@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `0697d9a` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
+> `e00401b` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -123,6 +123,7 @@ Release 149 repins p3cExtended to `492bb66`, which records real-headset validati
 Release 150 repins p3cExtended to `cffa478`, which adds Envision `0013` to remove the Environment page's Lab menu and reset controls while preserving driver features, saved experimental environment values, managed-key auditing and room-map GTK coverage. Clean Envision `0001–0013` apply, `cargo test --offline` 35/35 and `msgfmt --check` pass. No package rebuild was performed.
 Release 151 repins p3cExtended to `2ff25f0`, adding Monado `0028` and Envision `0014`: a default-on Experimental tracking optimizations switch below Controller tracker now controls independent default-on experiments, while options already managed by Pimax Extended remain exclusively under that tracker profile and default-off experiments keep independent environment controls. Full-chain recovery passes 16 cases / 125 assertions by default and 5/5 assertions for the disabled/profile-separation path; Envision passes 35/35 and the Rust driver cargo check passes. No package rebuild was performed.
 Release 152 repins p3cExtended to `0697d9a`, consolidating the Envision patch series from `0001–0014` to three net-change patches (`0001` environment/managed keys and Simplified Chinese without the retired Lab UI, `0002` configured room-map Capture/Relocalize/dimensions, `0003` experimental tracking optimizations toggle) with the final source tree unchanged. The consolidated chain applies cleanly to upstream `2f01504`, passes cargo test 30/30 after `0001`, 35/35 after `0002` and 35/35 at the final tree, and `msgfmt --check` reports 817 translated messages. Monado `0001–0028` is unchanged. No package rebuild was performed.
+Release 153 repins p3cExtended to `e00401b`, adding Monado `0029`: stale translation coast damping after vision loss is reduced from `0.20` to `0.75 s`, the distance bound uses the full `speed * tau` scale (`0.5→1.0`) with a `100 cm` ceiling, and `POSITION_TRACKED` grace extends to `5.0 s` while retaining the low-speed `0.05 s@<0.1 m/s` damping. A new dead-reckon regression brings chain recovery to 17 cases / 131 assertions; 0.5 s dynamic masked replay improves `33.42→24.46 mm` RMS and reaches `100%` tracked, while static error is unchanged and natural accepted output stays byte-identical on 9/10 sessions (one timestamp shifted 239.85 ms with identical poses). Real-headset A/B remains pending. No package rebuild was performed.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
