@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `4af1424` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
+> `262b9d0` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -118,6 +118,7 @@ Release 144 repins p3cExtended to the cleaned upstream-sync merge commit `2cebd6
 Release 145 repins p3cExtended to `4d4c43b`, which rewrites `main` as three linear commits on top of upstream v0.3.2 (no merge commit): the old local history and sync are squashed into `14a229b`, and Envision 0010–0011 now adapt the upstream Floor & room center Capture (configured `PIMAX_ROOMMAP_BIN/_MAP/_CALIB` paths, local Relocalize, optional `--width`/`--depth`) instead of keeping a duplicate Set center. Old history and the pre-squash snapshot remain in `backup/pre-history-squash-20261217`. Clean Envision `0001–0011` apply, `cargo test --offline` 42/42, `msgfmt --check` and adapted-tree `git diff --check` pass; no package rebuild was performed.
 Release 146 repins p3cExtended to `0fe1b15`, which records the redundant-branch cleanup in `记录.md`: 17 stale local branches (15 `feat/*` and the 2 `backup/pre-history-*` backups), 10 old `.tower` worktrees and 5 old `origin` branches were deleted, leaving only `main`. No code, patch or test changed; no package rebuild was performed.
 Release 147 repins p3cExtended to `4af1424`, which adds Envision `0012` to translate the remaining untranslated Simplified Chinese UI strings (72 missing catalog entries added or refreshed, 814 translated messages; clean Envision `0001–0012` apply, `cargo test --offline` 42/42, `msgfmt --check` and `git diff --check` pass). No package rebuild was performed.
+Release 148 repins p3cExtended to `262b9d0`, which adds Monado `0027` controller visible-jump guards: continuously tracked orientation-verified translations beyond 90 cm from a plausible prior require independent-exposure confirmation (re-acquisition and already-flown priors stay immediate), and the One-Euro output filter holds raw steps over 20 cm or 1 rad until the same pose persists for 20 ms. Chain recovery passes 15 cases / 120 assertions, Rust pose-filter tests pass 5/5 with test-only FFI stubs, and 9 of 14 deterministic replays remain byte-identical to `0026`. No package rebuild was performed.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
