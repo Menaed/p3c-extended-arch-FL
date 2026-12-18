@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=161
+pkgrel=162
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=34dbad7da1d19f69d6494c71efab3edc84340306
+_p3c_commit=eab1d8d92ddf0742aa1fbb224362cf6dc969ba78
 _monado_commit=969661530f520560aca61727ec4e6330768ffdc6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -181,6 +181,10 @@ build() {
   }
   grep -q 'sample_timestamp_ns - kSameExposureNs' "$monado_src/src/xrt/tracking/constellation/t_constellation_tracker.cpp" || {
     echo 'error: the Monado source is missing the fusion reset timestamp barrier (0037)' >&2
+    return 1
+  }
+  grep -q 'last_pose_commit_ts_ns' "$monado_src/src/xrt/tracking/constellation/t_constellation_tracker.cpp" || {
+    echo 'error: the Monado source is missing harden ordered reset barriers and commit state (0038)' >&2
     return 1
   }
 
