@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=165
+pkgrel=166
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=c5a784f4e68789c348fe600e26b1fe048ce84c82
+_p3c_commit=01202d794cb811c9e051b013cc70482eae53c560
 _monado_commit=969661530f520560aca61727ec4e6330768ffdc6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -197,6 +197,10 @@ build() {
   }
   grep -q 'raw jump released' "$monado_src/src/xrt/drivers/pimax_p3c/src/device/constellation/slot/pose.rs" || {
     echo 'error: the Monado source is missing raw pose/jump-filter diagnostics (0041)' >&2
+    return 1
+  }
+  grep -q 'total_pending_ms' "$monado_src/src/xrt/drivers/pimax_p3c/src/device/constellation/slot/pose.rs" || {
+    echo 'error: the Monado source is missing bounded jump-confirmation fix (0042)' >&2
     return 1
   }
 
