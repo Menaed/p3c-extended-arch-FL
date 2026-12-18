@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=167
+pkgrel=168
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=6eb6f5ec51b55c5e93a853cbf2e945f833096e35
+_p3c_commit=ec42679f4d977ae19e57aa02bafe4a7ff3d5219a
 _monado_commit=969661530f520560aca61727ec4e6330768ffdc6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -205,6 +205,22 @@ build() {
   }
   grep -q 'correction=rate_limited' "$monado_src/src/xrt/drivers/pimax_p3c/src/device/constellation/slot/pose.rs" || {
     echo 'error: the Monado source is missing rate-limited correction fix (0043)' >&2
+    return 1
+  }
+  grep -q 'had_fused_prior' "$monado_src/src/xrt/tracking/constellation/t_constellation_tracker_internal.hpp" || {
+    echo 'error: the Monado source is missing uncorroborated fallback fix (0045)' >&2
+    return 1
+  }
+  grep -q 'HmdReportDecision' "$monado_src/src/xrt/drivers/pimax_p3c/src/device/session/status.rs" || {
+    echo 'error: the Monado source is missing delayed-HMD clock handling (0046)' >&2
+    return 1
+  }
+  grep -q 'm_clock_windowed_skew_tracker_rebase' "$monado_src/src/xrt/auxiliary/math/m_clock_tracking.c" || {
+    echo 'error: the Monado source is missing HMD clock rebase support (0046)' >&2
+    return 1
+  }
+  grep -q 'pose drift after reset' "$monado_src/src/xrt/auxiliary/tracking/t_tracker_slam.cpp" || {
+    echo 'error: the Monado source is missing SLAM reset anchor guard (0046)' >&2
     return 1
   }
 
