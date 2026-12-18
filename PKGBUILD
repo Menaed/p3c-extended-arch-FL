@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=159
+pkgrel=161
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=f55ec583451f6ca1026c485cd0184b33b999a06e
+_p3c_commit=34dbad7da1d19f69d6494c71efab3edc84340306
 _monado_commit=969661530f520560aca61727ec4e6330768ffdc6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -160,6 +160,29 @@ build() {
 
   # bindgen (the driver's monado-sys crate) needs the clang resource headers.
   export BINDGEN_EXTRA_CLANG_ARGS="-I$(clang -print-resource-dir)/include"
+
+  # Incremental source directories can outlive a pkgrel bump. Check the 0033
+  # sources explicitly so a package cannot silently become 0032+0034.
+  grep -q 'JUMP_PENDING_MAX_NS' "$monado_src/src/xrt/drivers/pimax_p3c/src/device/constellation/slot/pose.rs" || {
+    echo 'error: the Monado source is missing output-jump confirmation fixes (0033)' >&2
+    return 1
+  }
+  grep -q 'out_jump_pending' "$monado_src/src/xrt/tracking/constellation/t_constellation_tracker.cpp" || {
+    echo 'error: the Monado source is missing re-acquisition/rescue confirmation fixes (0033)' >&2
+    return 1
+  }
+  grep -q 'ordered_fusion_reset' "$monado_src/src/xrt/tracking/constellation/t_constellation_tracker.cpp" || {
+    echo 'error: the Monado source is missing ordered fusion resets (0035)' >&2
+    return 1
+  }
+  grep -q 'Clear bounded-coast state' "$monado_src/src/xrt/tracking/constellation/optimizer/sensor_fusion.cpp" || {
+    echo 'error: the Monado source is missing fresh-recovery coast ordering (0036)' >&2
+    return 1
+  }
+  grep -q 'sample_timestamp_ns - kSameExposureNs' "$monado_src/src/xrt/tracking/constellation/t_constellation_tracker.cpp" || {
+    echo 'error: the Monado source is missing the fusion reset timestamp barrier (0037)' >&2
+    return 1
+  }
 
   cmake -S basalt -B build-basalt -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
