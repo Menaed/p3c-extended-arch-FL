@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=ec42679f4d977ae19e57aa02bafe4a7ff3d5219a
+_p3c_commit=4db5ee4f02901033c1ab986c86fd1e27df99bf70
 _monado_commit=969661530f520560aca61727ec4e6330768ffdc6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -253,7 +253,7 @@ build() {
     echo 'error: the built monado-service does not contain the p3cExtended patches' >&2
     return 1
   }
-  grep -aq 'HMD reports stalled on the host' build-monado/src/xrt/targets/service/monado-service || {
+  grep -aq 'HMD reports delayed by' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the HMD clock-stall recovery patch' >&2
     return 1
   }
