@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=163
+pkgrel=164
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=14d66f76500166f79bb7ec83dae38b1491a025a5
+_p3c_commit=9f87b2ffc4d2c9ff25bf551655f9524dd285ae79
 _monado_commit=969661530f520560aca61727ec4e6330768ffdc6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -189,6 +189,10 @@ build() {
   }
   grep -q 'or fusion reset barrier has overtaken it' "$monado_src/src/xrt/tracking/constellation/t_constellation_tracker.cpp" || {
     echo 'error: the Monado source is missing stale-finalize barrier rejection (0039)' >&2
+    return 1
+  }
+  grep -q 'pose trace at' "$monado_src/src/xrt/drivers/pimax_p3c/src/device/controller/mod.rs" || {
+    echo 'error: the Monado source is missing controller pose trace diagnostics (0040)' >&2
     return 1
   }
 
