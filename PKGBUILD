@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=168
+pkgrel=169
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=4db5ee4f02901033c1ab986c86fd1e27df99bf70
+_p3c_commit=88289885c23d7c5611c14eeb887174f789a4212f
 _monado_commit=969661530f520560aca61727ec4e6330768ffdc6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -223,6 +223,10 @@ build() {
     echo 'error: the Monado source is missing SLAM reset anchor guard (0046)' >&2
     return 1
   }
+  grep -q 'CONSTELLATION_DEAD_RECKON_FAST_S' "$monado_src/src/xrt/tracking/constellation/optimizer/sensor_fusion.cpp" || {
+    echo 'error: the Monado source is missing the 0047 fast-rotation dead-reckon window' >&2
+    return 1
+  }
 
   cmake -S basalt -B build-basalt -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
@@ -279,6 +283,10 @@ build() {
   }
   grep -aq 'CONSTELLATION_DEAD_RECKON_DAMP_S' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the 0109 damped dead-reckon patch' >&2
+    return 1
+  }
+  grep -aq 'CONSTELLATION_DEAD_RECKON_FAST_S' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the 0047 fast-rotation dead-reckon window' >&2
     return 1
   }
   grep -aq 'CONSTELLATION_DEAD_RECKON_MIN_CM' build-monado/src/xrt/targets/service/monado-service || {
