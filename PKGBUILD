@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=171
+pkgrel=172
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=f2d1fbb20cdc5f3959e2c9bd2c49924eec25e12e
+_p3c_commit=9952832cc8871d9ba9894dca38f746018b67c91f
 _monado_commit=969661530f520560aca61727ec4e6330768ffdc6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -237,6 +237,14 @@ build() {
   }
   grep -q 't_slam_linear_acceleration' "$monado_src/src/xrt/auxiliary/tracking/t_tracking.h" || {
     echo 'error: the Monado source is missing the 0049 linear-acceleration helper' >&2
+    return 1
+  }
+  grep -q 'SLAM_PREDICTION_MAX_AGE_NS' "$monado_src/src/xrt/auxiliary/tracking/t_tracker_slam.cpp" || {
+    echo 'error: the Monado source is missing the 0050 bounded SLAM prediction' >&2
+    return 1
+  }
+  grep -q 't_slam_cap_prediction_age' "$monado_src/src/xrt/auxiliary/tracking/t_tracking.h" || {
+    echo 'error: the Monado source is missing the 0050 prediction cap helpers' >&2
     return 1
   }
 
