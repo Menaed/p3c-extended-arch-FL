@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=172
+pkgrel=173
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=4b7fe112963bfa6b384dafb738f95207c189361c
+_p3c_commit=1523c55b70be606515016d6dc6c925d52e9bee31
 _monado_commit=969661530f520560aca61727ec4e6330768ffdc6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -247,6 +247,14 @@ build() {
     echo 'error: the Monado source is missing the 0050 prediction cap helpers' >&2
     return 1
   }
+  grep -q 'solarxr_device_create_xdevs' "$monado_src/src/xrt/drivers/pimax_p3c/src/builder.rs" || {
+    echo 'error: the Monado source is missing the 0051 SolarXR Pimax builder wiring' >&2
+    return 1
+  }
+  grep -q 'solarxr_device_clear_feeder_devices' "$monado_src/src/xrt/base/devices/b_system_devices.c" || {
+    echo 'error: the Monado source is missing the 0051 SolarXR feeder cleanup' >&2
+    return 1
+  }
 
   cmake -S basalt -B build-basalt -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
@@ -260,6 +268,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DXRT_BUILD_DRIVER_PIMAX_P3C=ON \
+    -DXRT_BUILD_DRIVER_SOLARXR=ON \
     -DXRT_FEATURE_SLAM=ON
   grep -q '^XRT_BUILD_DRIVER_PIMAX_P3C:BOOL=ON$' build-monado/CMakeCache.txt || {
     echo 'error: the pimax_p3c driver was disabled at configure time' >&2
@@ -270,11 +279,23 @@ build() {
     echo 'error: XRT_FEATURE_SLAM was disabled (OpenCV missing?)' >&2
     return 1
   }
+  grep -q '^XRT_BUILD_DRIVER_SOLARXR:BOOL=ON$' build-monado/CMakeCache.txt || {
+    echo 'error: the SolarXR driver was disabled at configure time' >&2
+    return 1
+  }
   cmake --build build-monado
 
   # Guard against a build that silently dropped the patch series.
   grep -aq 'PIMAX_ANCHOR' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the p3cExtended patches' >&2
+    return 1
+  }
+  grep -aq 'SolarXR IPC Connection' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the SolarXR driver' >&2
+    return 1
+  }
+  grep -aq 'attached SolarXR body tracker' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the Pimax SolarXR builder wiring' >&2
     return 1
   }
   grep -aq 'HMD reports delayed by' build-monado/src/xrt/targets/service/monado-service || {
