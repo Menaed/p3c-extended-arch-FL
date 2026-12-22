@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=175
+pkgrel=176
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=61d5ef5ef80814c2754dfbad954898a4bbdc64a1
+_p3c_commit=1e23bce37fc14f539b0c3d4c8d182c9aa0075680
 _monado_commit=61fda93d0408b34dc9f756e9c280c582858d9ba8
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -261,6 +261,10 @@ build() {
   }
   grep -q 'kMaxControllerPredictionAgeNs' "$monado_src/src/xrt/tracking/constellation/optimizer/sensor_fusion.cpp" || {
     echo 'error: the Monado source is missing the 0052 controller prediction caps' >&2
+    return 1
+  }
+  grep -q 'RAW_PEAK_MIN_CONTRAST' "$monado_src/src/xrt/tracking/constellation/raw_peak_recovery.cpp" || {
+    echo 'error: the Monado source is missing the 0053 raw-peak local-contrast gate' >&2
     return 1
   }
 
