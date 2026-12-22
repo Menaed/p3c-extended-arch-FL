@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=176
+pkgrel=177
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=1e23bce37fc14f539b0c3d4c8d182c9aa0075680
+_p3c_commit=61415a47baa7129c6e46cb28c490a45eca39dfd0
 _monado_commit=61fda93d0408b34dc9f756e9c280c582858d9ba8
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -267,6 +267,14 @@ build() {
     echo 'error: the Monado source is missing the 0053 raw-peak local-contrast gate' >&2
     return 1
   }
+  grep -q 'return 2.50' "$monado_src/src/xrt/tracking/constellation/optimizer/sensor_fusion.cpp" || {
+    echo 'error: the Monado source is missing the 0054 relaxed dead-reckon floor/ceiling' >&2
+    return 1
+  }
+  grep -q 'out_age_clamped' "$monado_src/src/xrt/auxiliary/math/m_relation_history.hpp" || {
+    echo 'error: the Monado source is missing the 0054 age-only tracked-clearing rule' >&2
+    return 1
+  }
 
   cmake -S basalt -B build-basalt -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
@@ -316,6 +324,10 @@ build() {
   }
   grep -aq 'stale pose extrapolation is limited to' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain the 0052 bounded controller prediction' >&2
+    return 1
+  }
+  grep -aq 'velocity limited, tracked retained' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain the 0054 relaxed optical-loss continuation' >&2
     return 1
   }
   grep -aq 'CONSTELLATION_P3P_CACHE' build-monado/src/xrt/targets/service/monado-service || {
