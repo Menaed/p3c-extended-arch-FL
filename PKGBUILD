@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=179
+pkgrel=180
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=80434de588f9251282cd24774f4ef9dd77691c08
+_p3c_commit=54555e9873bf3d25a1f3e82afe45163c29bb9969
 _monado_commit=61fda93d0408b34dc9f756e9c280c582858d9ba8
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -273,6 +273,18 @@ build() {
   }
   grep -q 'out_age_clamped' "$monado_src/src/xrt/auxiliary/math/m_relation_history.hpp" || {
     echo 'error: the Monado source is missing the 0054 age-only tracked-clearing rule' >&2
+    return 1
+  }
+  grep -q 'anchor offset rebased smoothly' "$monado_src/src/xrt/drivers/pimax_p3c/src/device/anchor.rs" || {
+    echo 'error: the Monado source is missing smooth room-anchor drift rebase (0009)' >&2
+    return 1
+  }
+  grep -q 'Correct world drift during use' "$srcdir/envision/src/ui/pimax_pages.rs" || {
+    echo 'error: Envision is missing the room drift correction GUI (0004)' >&2
+    return 1
+  }
+  grep -q 'DriftDecision' "$srcdir/p3cExtended/roommap/src/livecmd.rs" || {
+    echo 'error: roommap is missing drift-refresh thresholds' >&2
     return 1
   }
 

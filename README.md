@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `80434de` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
+> `54555e9` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -133,6 +133,8 @@ Release 168 repins p3cExtended to `ec42679`, adding Monado `0044`–`0046`: the 
 Release 178 repins p3cExtended to `422ca52`, consolidating the Monado local patch series from 54 files (`0001–0054`) into seven functional net-change patches (`0001` Constellation core recovery, `0002` Constellation recovery/fusion/tuning, `0003` clock tracking, `0004` SLAM calibration/prediction, `0005` SolarXR, `0006` Pimax P3C driver/output, `0007` tests and replay). The final tree is byte-identical to the former `0001–0054` chain and applies cleanly to Monado `61fda93`; no source, default, test or Envision/Basalt change. No package rebuild was performed.
 
 Release 179 repins p3cExtended to `80434de`, adding Monado `0008` for controller re-acquisition latency: a stalled pending jump reaches the existing stuck rescue after `ESCAPE_STUCK_S`, re-acquiring comparisons use the configured 800 cm/s / 2000°/s fast-hand allowance, and a prior-less ≥6-blob, RMS ≤1.5 px, arm's-reach pose confirmed over independent exposures after `ESCAPE_STUCK_S` can bypass the stale fallback/no-prior ceiling. Fused-prior and anti-steal/cross-model/cross-camera guards are unchanged; no new environment variable. `tests_constellation_recovery` passes 42 cases / 285 assertions, CTest `constellation|clock|inertial` 8/8, and the retained `live-ab-20261222-163740-on` replay is byte-identical to the previous 145,339-accepted-row baseline (SHA `7dc5c2ae…`); a 5-blob trial changed 85 accepted rows and was rejected. No real-headset A/B has been performed.
+
+Release 180 repins p3cExtended to `54555e9`, adding session world-drift correction: the Envision room-map hook keeps running after the startup relocalization, re-checking the saved map every 30 s by default (`PIMAX_ROOMMAP_DRIFT_INTERVAL_S`, 5–300 s; disable with `PIMAX_ROOMMAP_DRIFT_FIX=0`), skipping <3 cm/<0.5° noise and refusing >300 cm/>45° bad matches. Environment → Room & Tracking adds **Correct world drift during use**, **Drift correction interval (s)** and **Last drift correction** with Simplified Chinese translations. Accepted offsets carry `smooth 1`; Monado `0009` blends them at ≤0.15 m/s and ≤6°/s over ≥0.5 s for head, controllers and gaze while legacy/manual offsets stay immediate. Roommap tests pass 126 (1 ignored), Envision 37/37, anchor tests 5/5 in a standalone harness, package-tree CTest 8/8; package 180 was built incrementally. Real-headset long-session A/B remains pending.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
