@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=180
+pkgrel=181
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=54555e9873bf3d25a1f3e82afe45163c29bb9969
+_p3c_commit=48eb370a8156521ad32b611de2b2862af2bfe464
 _monado_commit=61fda93d0408b34dc9f756e9c280c582858d9ba8
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -285,6 +285,18 @@ build() {
   }
   grep -q 'DriftDecision' "$srcdir/p3cExtended/roommap/src/livecmd.rs" || {
     echo 'error: roommap is missing drift-refresh thresholds' >&2
+    return 1
+  }
+  grep -q 'recognition precision insufficient' "$srcdir/p3cExtended/roommap/src/livecmd.rs" || {
+    echo 'error: roommap is missing joint relocalization precision gate' >&2
+    return 1
+  }
+  grep -q 'pub const VERSION: u32 = 2' "$srcdir/p3cExtended/roommap/src/map.rs" || {
+    echo 'error: roommap is missing multi-view precision map format' >&2
+    return 1
+  }
+  grep -q 'head pose (7 f64)' "$monado_src/src/xrt/drivers/pimax_p3c/src/device/camera/tap.rs" || {
+    echo 'error: Monado is missing exposure-time frame pose (0010)' >&2
     return 1
   }
 
