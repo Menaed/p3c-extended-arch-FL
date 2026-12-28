@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `eb1a5e7` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
+> `8f6d0e3` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -141,6 +141,8 @@ Release 181 repins p3cExtended to `48eb370`, adding room-relocalization precisio
 Release 182 repins p3cExtended to `8a560bb`, fixing map-build failures and shortening live capture. Exposure-time pose quaternions are normalized in both Monado `0010` and the roommap frame parser, and an invalid tracker pose now skips its frame instead of failing the whole map save (`keyframe pose rotation is not orthonormal`). Per-camera ORB extraction and multi-view landmark refinement run in parallel, and `live-build --seconds` is a ceiling: after at least 15 s it stops early once at least 8 keyframes, 200 multi-view candidates, six 30° heading bins and 0.4 m of keyframe span are available. The final build line reports total and refinement time. Roommap library tests pass 139 (1 ignored), integration tests pass 8/8; no package rebuild or real-headset A/B was performed.
 
 Release 183 repins p3cExtended to `eb1a5e7`, fixing Floor & room center setup failures after an early-stopped map. `live-build` now stops early only when the accumulated map can already detect the floor and infer an obstacle-bounded play area from the latest keyframe; otherwise it keeps capturing to the `--seconds` ceiling. Envision now displays the exact `setup capture` error in the Floor & room center row instead of silently restoring the old status; if automatic play-area inference fails, measured play-area width/depth values can be entered and Capture retried without deleting the map. Roommap library tests pass 139 (1 ignored); Envision local `0001`–`0004` apply cleanly on the pinned base. Existing package 182 maps can use explicit width/depth immediately; rebuilding the map with this package avoids needing automatic-area fallback. No package rebuild or real-headset A/B was performed.
+
+Release 184 repins p3cExtended to `8f6d0e3`, removing the temporary `PIMAX_ROOMMAP_DRIFT_PRECISION_ACK` acceptance lock. Periodic world-drift correction is now controlled only by Envision's **Correct world drift during use** switch; passing the joint 95% precision gate, split-half agreement, 3 cm/0.5° deadband, 300 cm/45° maximum range and v2 multi-view map eligibility is still required before an offset is written. No hidden environment variable remains. Roommap library tests pass 139 (1 ignored); no package rebuild or real-headset A/B was performed.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.
