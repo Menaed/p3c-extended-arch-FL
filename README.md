@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `2defc76` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
+> `0e9b8a1` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -146,7 +146,7 @@ Release 184 repins p3cExtended to `8f6d0e3`, removing the temporary `PIMAX_ROOMM
 
 Release 185 repins p3cExtended to `ae3d6ce`, adding Monado `0011`: the controller orientation fallback now records cumulative calibrated gyro rotation since the last accepted optical anchor, and a high-quality fast-swing reacquisition (≥6 blobs, RMS ≤1.5 px, within arm's reach and within 90° of the stale prior) can enter independent-exposure confirmation instead of waiting for the 2 s stuck timer. The confirming pair must match in position and in optical-vs-IMU relative rotation within 30°; only then does it skip the stale absolute residual and reset fusion before seeding. Single exposures, >90° residuals, relative-rotation mismatch, quality/ownership/head-limit failures and the legacy 2 s rescue remain unchanged. Recovery passes 46 cases / 346 assertions, CTest `constellation|clock|inertial` 8/8 and the `0011` patch applies on the `0001`–`0010` chain; no replay input was retained and no package rebuild or real-headset A/B was performed.
 
-Release 186 repins p3cExtended to `2defc76`, syncing upstream Monado `47273a9` and Envision `6f261073` (Dream Air SE ≥90 Hz auto-upscaling, custom-code audit fixes, `70-*` udev rules with legacy `99-*` cleanup, install dependency checks and run-time prefix fallback). Local Monado `0006`/`0009` and Envision `0001`/`0002` were adapted to the upstream audit changes; the full chains apply 11/11 and 4/4 on clean exports, incremental Monado build and CTest 10/10 pass, Rust driver tests 78/78 pass and Envision tests pass 37/37. No package rebuild, installation or real-headset A/B was performed.
+Release 186 repins p3cExtended to `0e9b8a1`, syncing upstream Monado `47273a9` and Envision `6f261073` (Dream Air SE ≥90 Hz auto-upscaling, custom-code audit fixes, `70-*` udev rules with legacy `99-*` cleanup, install dependency checks and run-time prefix fallback). Local Monado `0006`/`0009` and Envision `0001`/`0002` were adapted to the upstream audit changes; the full chains apply 11/11 and 4/4 on clean exports, incremental Monado build and CTest 10/10 pass, Rust driver tests 78/78 pass and Envision tests pass 37/37. No package rebuild, installation or real-headset A/B was performed.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.

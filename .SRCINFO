@@ -60,7 +60,7 @@ pkgbase = p3c-extended
 	conflicts = monado-git
 	conflicts = basalt-monado-git
 	options = !lto
-	source = p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-FL.git#commit=2defc76307f8504dc48b0303869b5c05df9c56fd
+	source = p3cExtended::git+https://github.com/Lian-Hu-Agent/p3cExtended-FL.git#commit=0e9b8a1af192edd9e51d664e111d74e0d87d640b
 	source = monado::git+https://gitlab.freedesktop.org/DByte308/monado-p-3-c-extended.git#commit=47273a9d8e0c5a76e569695943db7a0ba404eff6
 	source = basalt::git+https://gitlab.freedesktop.org/DByte308/basalt-p-3-c-extended.git#commit=8876831ff7fd76ada3cf0b167e722899f5943444
 	source = envision::git+https://gitlab.com/DByte308/envision-p-3-c-extended.git#commit=6f2610737e92c0d54ead2a1eac0cbd39b8a63733

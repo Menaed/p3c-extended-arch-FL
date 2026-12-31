@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=2defc76307f8504dc48b0303869b5c05df9c56fd
+_p3c_commit=0e9b8a1af192edd9e51d664e111d74e0d87d640b
 _monado_commit=47273a9d8e0c5a76e569695943db7a0ba404eff6
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=6f2610737e92c0d54ead2a1eac0cbd39b8a63733
