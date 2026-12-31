@@ -2,7 +2,7 @@
 
 > **This branch (`FL`) adds the room map / relocalization work.** It builds
 > [Lian-Hu-Agent/p3cExtended-FL](https://github.com/Lian-Hu-Agent/p3cExtended-FL) at
-> `8f6d0e3` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
+> `ae3d6ce` (branch `main`, linear history on upstream v0.3.2 with upstream Monado ring, room-setup Capture and Envision code retained), which includes `p3c-roommap`, the Monado
 > `PIMAX_ANCHOR` / `PIMAX_ROOMMAP_FRAMES` hooks and the Envision start hook.
 > Build it with `makepkg -si`; the resulting package installs
 > `/usr/bin/p3c-roommap` next to the usual stack.
@@ -143,6 +143,8 @@ Release 182 repins p3cExtended to `8a560bb`, fixing map-build failures and short
 Release 183 repins p3cExtended to `eb1a5e7`, fixing Floor & room center setup failures after an early-stopped map. `live-build` now stops early only when the accumulated map can already detect the floor and infer an obstacle-bounded play area from the latest keyframe; otherwise it keeps capturing to the `--seconds` ceiling. Envision now displays the exact `setup capture` error in the Floor & room center row instead of silently restoring the old status; if automatic play-area inference fails, measured play-area width/depth values can be entered and Capture retried without deleting the map. Roommap library tests pass 139 (1 ignored); Envision local `0001`–`0004` apply cleanly on the pinned base. Existing package 182 maps can use explicit width/depth immediately; rebuilding the map with this package avoids needing automatic-area fallback. No package rebuild or real-headset A/B was performed.
 
 Release 184 repins p3cExtended to `8f6d0e3`, removing the temporary `PIMAX_ROOMMAP_DRIFT_PRECISION_ACK` acceptance lock. Periodic world-drift correction is now controlled only by Envision's **Correct world drift during use** switch; passing the joint 95% precision gate, split-half agreement, 3 cm/0.5° deadband, 300 cm/45° maximum range and v2 multi-view map eligibility is still required before an offset is written. No hidden environment variable remains. Roommap library tests pass 139 (1 ignored); no package rebuild or real-headset A/B was performed.
+
+Release 185 repins p3cExtended to `ae3d6ce`, adding Monado `0011`: the controller orientation fallback now records cumulative calibrated gyro rotation since the last accepted optical anchor, and a high-quality fast-swing reacquisition (≥6 blobs, RMS ≤1.5 px, within arm's reach and within 90° of the stale prior) can enter independent-exposure confirmation instead of waiting for the 2 s stuck timer. The confirming pair must match in position and in optical-vs-IMU relative rotation within 30°; only then does it skip the stale absolute residual and reset fusion before seeding. Single exposures, >90° residuals, relative-rotation mismatch, quality/ownership/head-limit failures and the legacy 2 s rescue remain unchanged. Recovery passes 46 cases / 346 assertions, CTest `constellation|clock|inertial` 8/8 and the `0011` patch applies on the `0001`–`0010` chain; no replay input was retained and no package rebuild or real-headset A/B was performed.
 The pinned p3cExtended revision supplies all patches and the tracking-result documentation.
 
 All source revisions are pinned by full commit and fetched from public remotes.

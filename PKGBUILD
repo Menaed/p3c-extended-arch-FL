@@ -19,7 +19,7 @@
 
 pkgname=p3c-extended
 pkgver=2026.12.03
-pkgrel=184
+pkgrel=185
 pkgdesc='Pimax Crystal (P3C) on Linux: patched Monado runtime, Basalt SLAM and Envision'
 arch=('x86_64')
 url='https://github.com/DByte308/p3cExtended'
@@ -82,7 +82,7 @@ options=('!lto')
 install=p3c-extended.install
 
 # Pins from p3cExtended/sources.lock. Bump all five together.
-_p3c_commit=8f6d0e3ff1f74a03dc1a4744cc196268c05d68cc
+_p3c_commit=ae3d6ce7dc43b0ac20197d284eec9be924c6f59d
 _monado_commit=61fda93d0408b34dc9f756e9c280c582858d9ba8
 _basalt_commit=8876831ff7fd76ada3cf0b167e722899f5943444
 _envision_commit=2f0150443064be9938b2c3454b2ebb6ebe3c7e41
@@ -299,6 +299,10 @@ build() {
     echo 'error: Monado is missing exposure-time frame pose (0010)' >&2
     return 1
   }
+  grep -q 'fast_swing_reacquire_candidate' "$monado_src/src/xrt/tracking/constellation/t_constellation_tracker.cpp" || {
+    echo 'error: the Monado source is missing fast-swing reacquisition confirmation (0011)' >&2
+    return 1
+  }
   grep -q 'InvalidPose' "$srcdir/p3cExtended/roommap/src/mapbuild.rs" || {
     echo 'error: roommap is missing invalid-pose skipping during map build' >&2
     return 1
@@ -384,6 +388,10 @@ build() {
   }
   grep -aq 'CONSTELLATION_MULTICAM_JOINT_SPARSE' build-monado/src/xrt/targets/service/monado-service || {
     echo 'error: the built monado-service does not contain sparse multi-view recovery (0008)' >&2
+    return 1
+  }
+  grep -aq 'Accepted fast-swing reacquisition' build-monado/src/xrt/targets/service/monado-service || {
+    echo 'error: the built monado-service does not contain fast-swing reacquisition (0011)' >&2
     return 1
   }
   grep -aq 'CONSTELLATION_SLOW_PROFILE' build-monado/src/xrt/targets/service/monado-service || {
